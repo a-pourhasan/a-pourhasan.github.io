@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { FeatureStrip } from './components/FeatureStrip';
@@ -10,8 +10,36 @@ import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
 import { PROJECTS, type ProjectItem } from './data/portfolio';
 
+export type ThemeMode = 'dark' | 'light';
+
+const THEME_STORAGE_KEY = 'ap-portfolio-theme';
+
+function getInitialTheme(): ThemeMode {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // Ignore storage access errors and keep default dark mode
+  }
+  return 'dark';
+}
+
 export function App() {
+  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [theme]);
+
+  function toggleTheme() {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }
 
   function stepProject(delta: number) {
     if (!selectedProject) return;
@@ -23,8 +51,8 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      <Navbar />
+    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-300">
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero />
         <FeatureStrip />

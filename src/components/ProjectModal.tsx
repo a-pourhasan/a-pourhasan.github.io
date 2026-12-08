@@ -41,26 +41,26 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-3 backdrop-blur-md sm:p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-md sm:p-5"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={project.title}
     >
       <div
-        className="relative w-full max-w-5xl border border-white/15 bg-[#080808]"
+        className="relative w-full max-w-5xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-4 py-3 sm:px-5">
           <div className="flex items-center gap-3">
             <span className="bg-[#B8FF00] px-2 py-0.5 font-mono text-[10px] font-bold text-black">
               {project.index}
             </span>
-            <h3 className="font-display text-xl tracking-wide text-white uppercase sm:text-2xl">
+            <h3 className="font-display text-xl tracking-wide text-[var(--text-primary)] uppercase sm:text-2xl">
               {project.title}
             </h3>
-            <span className="hidden font-mono text-[11px] text-zinc-500 md:inline">
+            <span className="hidden font-mono text-[11px] text-[var(--text-muted)] md:inline">
               // {project.category}
             </span>
           </div>
@@ -68,14 +68,14 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
           <div className="flex items-center gap-2">
             {/* Viewport Switcher */}
             {project.mobileImage && (
-              <div className="flex items-center border border-white/15 bg-black p-0.5">
+              <div className="flex items-center border border-[var(--border-subtle)] bg-[var(--bg-card-inner)] p-0.5">
                 <button
                   type="button"
                   onClick={() => setViewMode('both')}
                   className={`px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase transition-colors ${
                     viewMode === 'both'
                       ? 'bg-[#B8FF00] font-semibold text-black'
-                      : 'text-zinc-400 hover:text-white'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   BOTH
@@ -87,7 +87,7 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
                   className={`inline-flex items-center gap-1 px-2 py-1 font-mono text-[10px] uppercase transition-colors ${
                     viewMode === 'desktop'
                       ? 'bg-[#B8FF00] font-semibold text-black'
-                      : 'text-zinc-400 hover:text-white'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <Monitor className="h-3 w-3" />
@@ -100,7 +100,7 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
                   className={`inline-flex items-center gap-1 px-2 py-1 font-mono text-[10px] uppercase transition-colors ${
                     viewMode === 'mobile'
                       ? 'bg-[#B8FF00] font-semibold text-black'
-                      : 'text-zinc-400 hover:text-white'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <Smartphone className="h-3 w-3" />
@@ -113,7 +113,7 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
               type="button"
               onClick={onClose}
               aria-label="Close project preview"
-              className="flex h-8 w-8 items-center justify-center border border-white/15 text-zinc-300 transition-colors hover:border-[#B8FF00] hover:text-[#B8FF00]"
+              className="flex h-8 w-8 items-center justify-center border border-[var(--border-subtle)] text-[var(--text-secondary)] transition-colors hover:border-[#B8FF00] hover:bg-[#B8FF00] hover:text-black"
             >
               <X className="h-4 w-4" />
             </button>
@@ -121,7 +121,7 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
         </div>
 
         {/* Responsive Preview Stage */}
-        <div className="hud-grid-bg max-h-[68vh] overflow-auto bg-[#0A0A0A] p-4 sm:p-6">
+        <div className="hud-grid-bg max-h-[68vh] overflow-auto bg-[var(--bg-card-inner)] p-4 sm:p-6">
           <div className="flex flex-col items-center justify-center gap-6 md:flex-row md:items-end">
             {(viewMode === 'both' || viewMode === 'desktop') && (
               <div className={viewMode === 'both' ? 'w-full md:w-[74%]' : 'w-full max-w-4xl'}>
@@ -132,7 +132,7 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
                       <span className="h-2 w-2 rounded-full bg-zinc-600" />
                       <span className="h-2 w-2 rounded-full bg-zinc-600" />
                     </div>
-                    <span className="font-mono text-[10px] tracking-widest text-zinc-500">
+                    <span className="font-mono text-[10px] tracking-widest text-zinc-400">
                       DESKTOP VIEWPORT
                     </span>
                   </div>
@@ -162,8 +162,8 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
         </div>
 
         {/* Bottom controls & links */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-4 py-3.5 sm:px-5">
-          <p className="font-mono text-xs text-zinc-400">{project.subtitle}</p>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-4 py-3.5 sm:px-5">
+          <p className="font-mono text-xs text-[var(--text-secondary)]">{project.subtitle}</p>
 
           <div className="flex items-center gap-2.5">
             {project.githubUrl && (
@@ -171,7 +171,7 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-white/15 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.12em] text-zinc-200 uppercase transition-colors hover:border-[#B8FF00] hover:text-[#B8FF00]"
+                className="inline-flex items-center gap-2 border border-[var(--border-subtle)] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.12em] text-[var(--text-primary)] uppercase transition-colors hover:border-[#B8FF00] hover:bg-[#B8FF00] hover:text-black"
               >
                 <Code2 className="h-3.5 w-3.5" />
                 <span>GITHUB</span>
@@ -194,7 +194,7 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
               type="button"
               onClick={onPrev}
               aria-label="Previous project"
-              className="flex h-8 w-8 items-center justify-center border border-white/15 text-white transition-colors hover:border-[#B8FF00] hover:text-[#B8FF00]"
+              className="flex h-8 w-8 items-center justify-center border border-[var(--border-subtle)] text-[var(--text-primary)] transition-colors hover:border-[#B8FF00] hover:bg-[#B8FF00] hover:text-black"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -202,7 +202,7 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
               type="button"
               onClick={onNext}
               aria-label="Next project"
-              className="flex h-8 w-8 items-center justify-center border border-white/15 text-white transition-colors hover:border-[#B8FF00] hover:text-[#B8FF00]"
+              className="flex h-8 w-8 items-center justify-center border border-[var(--border-subtle)] text-[var(--text-primary)] transition-colors hover:border-[#B8FF00] hover:bg-[#B8FF00] hover:text-black"
             >
               <ChevronRight className="h-4 w-4" />
             </button>

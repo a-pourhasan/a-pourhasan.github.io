@@ -28,17 +28,23 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="border-b border-white/10 bg-black py-16 sm:py-20">
+    <section
+      id="contact"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-page)] py-16 transition-colors duration-300 sm:py-20"
+    >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        {/* Top Highlight Bar (mirrors "JOIN THE NEXUS COMMUNITY." bar) */}
-        <div className="mb-10 flex flex-col justify-between gap-6 border border-white/15 bg-[#080808] p-6 sm:p-8 lg:flex-row lg:items-center">
+        {/* Top Highlight Bar */}
+        <div className="mb-10 flex flex-col justify-between gap-6 border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:flex-row lg:items-center">
           <div>
-            <h2 className="font-display text-3xl tracking-wide text-white uppercase sm:text-4xl">
-              START A PROJECT WITH <span className="text-[#B8FF00]">AMIRHOSSEIN.</span>
+            <h2 className="font-display text-3xl tracking-wide text-[var(--text-primary)] uppercase sm:text-4xl">
+              START A PROJECT WITH{' '}
+              <span className="inline-block bg-[#B8FF00] px-2 text-black">
+                AMIRHOSSEIN.
+              </span>
             </h2>
           </div>
 
-          <p className="max-w-sm font-mono text-[11px] leading-relaxed tracking-[0.12em] text-zinc-400 uppercase">
+          <p className="max-w-sm font-mono text-[11px] leading-relaxed tracking-[0.12em] text-[var(--text-secondary)] uppercase">
             OPEN FOR SENIOR FRONTEND ROLES, FREELANCE ARCHITECTURE &amp; HIGH-IMPACT REACT SYSTEMS.
           </p>
 
@@ -54,49 +60,55 @@ export function ContactSection() {
         {/* Main 2-Column Contact Form + Direct Channels */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Direct Info & Social Matrix */}
-          <div className="flex flex-col justify-between gap-8 border border-white/10 bg-[#070707] p-6 sm:p-8 lg:col-span-5">
+          <div className="flex flex-col justify-between gap-8 border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:col-span-5">
             <div>
-              <span className="font-mono text-[11px] tracking-[0.2em] text-[#B8FF00] uppercase">
+              <span className="font-mono text-[11px] tracking-[0.2em] text-[var(--accent-text)] uppercase">
                 // DIRECT CHANNELS
               </span>
-              <h3 className="mt-3 font-display text-3xl text-white uppercase">
+              <h3 className="mt-3 font-display text-3xl text-[var(--text-primary)] uppercase">
                 GET IN TOUCH
               </h3>
 
               <div className="mt-6 space-y-4">
                 <a
                   href={`mailto:${PROFILE_INFO.email}`}
-                  className="flex items-center gap-3.5 border border-white/10 bg-black p-3.5 transition-colors hover:border-[#B8FF00]/60"
+                  className="flex items-center gap-3.5 border border-[var(--border-subtle)] bg-[var(--bg-card-inner)] p-3.5 transition-colors hover:border-[#B8FF00]"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-[#B8FF00]" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-[#B8FF00] text-black">
+                    <Mail className="h-4 w-4" />
+                  </span>
                   <div className="min-w-0">
-                    <p className="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">
+                    <p className="font-mono text-[10px] tracking-widest text-[var(--text-muted)] uppercase">
                       EMAIL
                     </p>
-                    <p className="truncate text-sm text-white">{PROFILE_INFO.email}</p>
+                    <p className="truncate text-sm text-[var(--text-primary)]">{PROFILE_INFO.email}</p>
                   </div>
                 </a>
 
                 <a
                   href={`tel:${PROFILE_INFO.phone}`}
-                  className="flex items-center gap-3.5 border border-white/10 bg-black p-3.5 transition-colors hover:border-[#B8FF00]/60"
+                  className="flex items-center gap-3.5 border border-[var(--border-subtle)] bg-[var(--bg-card-inner)] p-3.5 transition-colors hover:border-[#B8FF00]"
                 >
-                  <Phone className="h-4 w-4 shrink-0 text-[#B8FF00]" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-[#B8FF00] text-black">
+                    <Phone className="h-4 w-4" />
+                  </span>
                   <div>
-                    <p className="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">
+                    <p className="font-mono text-[10px] tracking-widest text-[var(--text-muted)] uppercase">
                       PHONE
                     </p>
-                    <p className="text-sm text-white">{PROFILE_INFO.phone}</p>
+                    <p className="text-sm text-[var(--text-primary)]">{PROFILE_INFO.phone}</p>
                   </div>
                 </a>
 
-                <div className="flex items-center gap-3.5 border border-white/10 bg-black p-3.5">
-                  <MapPin className="h-4 w-4 shrink-0 text-[#B8FF00]" />
+                <div className="flex items-center gap-3.5 border border-[var(--border-subtle)] bg-[var(--bg-card-inner)] p-3.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-[#B8FF00] text-black">
+                    <MapPin className="h-4 w-4" />
+                  </span>
                   <div>
-                    <p className="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">
+                    <p className="font-mono text-[10px] tracking-widest text-[var(--text-muted)] uppercase">
                       LOCATION
                     </p>
-                    <p className="text-sm text-white">{PROFILE_INFO.location}</p>
+                    <p className="text-sm text-[var(--text-primary)]">{PROFILE_INFO.location}</p>
                   </div>
                 </div>
               </div>
@@ -104,7 +116,7 @@ export function ContactSection() {
 
             {/* Social Links Grid */}
             <div>
-              <p className="mb-3 font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase">
+              <p className="mb-3 font-mono text-[10px] tracking-[0.18em] text-[var(--text-muted)] uppercase">
                 SOCIAL NETWORKS
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -115,29 +127,29 @@ export function ContactSection() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between border border-white/10 bg-black px-3.5 py-2.5 transition-colors hover:border-[#B8FF00]"
+                      className="group flex items-center justify-between border border-[var(--border-subtle)] bg-[var(--bg-card-inner)] px-3.5 py-2.5 transition-colors hover:border-[#B8FF00]"
                     >
                       <div>
-                        <p className="font-mono text-[10px] font-semibold tracking-widest text-white">
+                        <p className="font-mono text-[10px] font-semibold tracking-widest text-[var(--text-primary)]">
                           {social.label}
                         </p>
-                        <p className="font-mono text-[10px] text-zinc-500">{social.handle}</p>
+                        <p className="font-mono text-[10px] text-[var(--text-muted)]">{social.handle}</p>
                       </div>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500 transition-colors group-hover:text-[#B8FF00]" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-muted)] transition-colors group-hover:text-[var(--accent-text)]" />
                     </a>
                   ) : (
                     <div
                       key={social.label}
                       aria-disabled="true"
-                      className="flex items-center justify-between border border-white/10 bg-black/50 px-3.5 py-2.5 opacity-60"
+                      className="flex items-center justify-between border border-[var(--border-subtle)] bg-[var(--bg-card-inner)] px-3.5 py-2.5 opacity-60"
                     >
                       <div>
-                        <p className="font-mono text-[10px] font-semibold tracking-widest text-zinc-400">
+                        <p className="font-mono text-[10px] font-semibold tracking-widest text-[var(--text-secondary)]">
                           {social.label}
                         </p>
-                        <p className="font-mono text-[10px] text-zinc-600">{social.handle}</p>
+                        <p className="font-mono text-[10px] text-[var(--text-muted)]">{social.handle}</p>
                       </div>
-                      <span className="border border-white/10 px-1.5 py-0.5 font-mono text-[9px] text-zinc-500">
+                      <span className="border border-[var(--border-subtle)] px-1.5 py-0.5 font-mono text-[9px] text-[var(--text-muted)]">
                         SOON
                       </span>
                     </div>
@@ -150,14 +162,14 @@ export function ContactSection() {
           {/* Right Firestore Message Form */}
           <form
             onSubmit={handleSubmit}
-            className="flex flex-col justify-between border border-white/10 bg-[#070707] p-6 sm:p-8 lg:col-span-7"
+            className="flex flex-col justify-between border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:col-span-7"
           >
             <div className="space-y-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-2 block font-mono text-[11px] tracking-[0.16em] text-zinc-400 uppercase"
+                    className="mb-2 block font-mono text-[11px] tracking-[0.16em] text-[var(--text-secondary)] uppercase"
                   >
                     YOUR NAME
                   </label>
@@ -168,14 +180,14 @@ export function ContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="John Doe"
-                    className="w-full border border-white/15 bg-black px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors focus:border-[#B8FF00]"
+                    className="w-full border border-[var(--border-subtle)] bg-[var(--bg-card-inner)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none transition-colors focus:border-[#B8FF00]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-2 block font-mono text-[11px] tracking-[0.16em] text-zinc-400 uppercase"
+                    className="mb-2 block font-mono text-[11px] tracking-[0.16em] text-[var(--text-secondary)] uppercase"
                   >
                     EMAIL ADDRESS
                   </label>
@@ -186,7 +198,7 @@ export function ContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full border border-white/15 bg-black px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors focus:border-[#B8FF00]"
+                    className="w-full border border-[var(--border-subtle)] bg-[var(--bg-card-inner)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none transition-colors focus:border-[#B8FF00]"
                   />
                 </div>
               </div>
@@ -194,7 +206,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mb-2 block font-mono text-[11px] tracking-[0.16em] text-zinc-400 uppercase"
+                  className="mb-2 block font-mono text-[11px] tracking-[0.16em] text-[var(--text-secondary)] uppercase"
                 >
                   PROJECT BRIEF / MESSAGE
                 </label>
@@ -205,7 +217,7 @@ export function ContactSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me about your product, timeline, or role..."
-                  className="w-full resize-none border border-white/15 bg-black px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors focus:border-[#B8FF00]"
+                  className="w-full resize-none border border-[var(--border-subtle)] bg-[var(--bg-card-inner)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none transition-colors focus:border-[#B8FF00]"
                 />
               </div>
             </div>
@@ -221,14 +233,14 @@ export function ContactSection() {
               </button>
 
               {status === 'success' && (
-                <div className="inline-flex items-center gap-2 font-mono text-xs text-[#B8FF00]">
+                <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[var(--accent-text)]">
                   <CheckCircle2 className="h-4 w-4" />
                   <span>Message delivered successfully!</span>
                 </div>
               )}
 
               {status === 'error' && (
-                <p className="font-mono text-xs text-red-400">
+                <p className="font-mono text-xs text-red-500">
                   Something went wrong. Please email directly or try again.
                 </p>
               )}

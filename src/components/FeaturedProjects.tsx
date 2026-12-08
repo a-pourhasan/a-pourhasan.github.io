@@ -11,20 +11,20 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
   const [highlightedId, setHighlightedId] = useState<string>(PROJECTS[0].id);
 
   return (
-    <section id="projects" className="border-b border-white/10 bg-black py-16 sm:py-20">
+    <section id="projects" className="border-b border-[var(--border-subtle)] bg-[var(--bg-page)] py-16 transition-colors duration-300 sm:py-20">
       <div className="mx-auto grid max-w-[1380px] grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-10">
         {/* Left Sticky Info Column */}
         <div className="flex flex-col justify-between lg:col-span-4">
           <div>
-            <span className="font-mono text-[11px] tracking-[0.2em] text-[#B8FF00] uppercase">
+            <span className="font-mono text-[11px] tracking-[0.2em] text-[var(--accent-text)] uppercase">
               // SELECTED WORKS
             </span>
-            <h2 className="mt-3 font-display text-5xl leading-[0.92] text-white uppercase sm:text-6xl">
+            <h2 className="mt-3 font-display text-5xl leading-[0.92] text-[var(--text-primary)] uppercase sm:text-6xl">
               FEATURED
               <br />
               PROJECTS
             </h2>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-zinc-400">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-[var(--text-secondary)]">
               Responsive web platforms and dashboards built across desktop and
               mobile viewports. Inspect live deployments or compare desktop &amp;
               mobile previews side by side.
@@ -33,15 +33,15 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
             <button
               type="button"
               onClick={() => onSelectProject(PROJECTS[0])}
-              className="mt-7 inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-white uppercase transition-colors hover:text-[#B8FF00]"
+              className="mt-7 inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-[var(--text-primary)] uppercase transition-colors hover:text-[var(--accent-text)]"
             >
               <span>INSPECT GALLERY</span>
-              <ArrowUpRight className="h-4 w-4 text-[#B8FF00]" />
+              <ArrowUpRight className="h-4 w-4 text-[var(--accent-text)]" />
             </button>
           </div>
 
           {/* 01 02 03 04 interactive index */}
-          <div className="mt-10 flex items-center gap-4 border-t border-white/10 pt-5">
+          <div className="mt-10 flex items-center gap-4 border-t border-[var(--border-subtle)] pt-5">
             {PROJECTS.map((project) => {
               const active = project.id === highlightedId;
               return (
@@ -53,7 +53,9 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                     if (project.image) onSelectProject(project);
                   }}
                   className={`font-mono text-xs tracking-widest transition-colors ${
-                    active ? 'font-bold text-[#B8FF00]' : 'text-zinc-600 hover:text-zinc-300'
+                    active
+                      ? 'font-bold text-[var(--accent-text)]'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {project.index}
@@ -80,29 +82,26 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                 onClick={() => {
                   if (isClickablePreview) onSelectProject(project);
                 }}
-                className={`group relative overflow-hidden border bg-[#0A0A0A] transition-all duration-300 ${
+                className={`group relative overflow-hidden border bg-[var(--bg-card)] transition-all duration-300 ${
                   isClickablePreview ? 'cursor-pointer' : 'cursor-default'
                 } ${
                   isHighlighted
-                    ? 'border-[#B8FF00]/70 shadow-[0_0_30px_rgba(184,255,0,0.08)]'
-                    : 'border-white/10 hover:border-[#B8FF00]/60'
+                    ? 'border-[#B8FF00] shadow-[0_8px_30px_rgba(184,255,0,0.12)]'
+                    : 'border-[var(--border-subtle)] hover:border-[#B8FF00]'
                 }`}
               >
-                {/* Visual Stage */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#070707]">
+                {/* Visual Stage (kept deep charcoal for sharp device frame contrast) */}
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#09090b]">
                   {project.image ? (
-                    /* Responsive Dual-Device Showcase (Laptop + Phone side by side) */
                     <div className="hud-grid-bg relative flex h-full w-full items-center justify-start px-3.5 pt-10 pb-3 sm:px-5">
-                      {/* Ambient neon spotlight behind devices */}
                       <div
-                        className="pointer-events-none absolute -right-6 -bottom-6 h-40 w-40 rounded-full bg-[#B8FF00]/12 blur-2xl transition-opacity duration-500 group-hover:bg-[#B8FF00]/20"
+                        className="pointer-events-none absolute -right-6 -bottom-6 h-40 w-40 rounded-full bg-[#B8FF00]/14 blur-2xl transition-opacity duration-500 group-hover:bg-[#B8FF00]/24"
                         aria-hidden="true"
                       />
 
                       {/* Laptop Frame */}
                       <div className="relative z-10 w-[83%] transition-transform duration-500 group-hover:scale-[1.015]">
                         <div className="overflow-hidden rounded-t-md border border-white/20 bg-[#121212] shadow-[0_14px_30px_rgba(0,0,0,0.85)]">
-                          {/* Tiny Laptop Top Bezel */}
                           <div className="flex items-center justify-between border-b border-white/10 bg-[#161616] px-2.5 py-1">
                             <div className="flex items-center gap-1">
                               <span className="h-1.5 w-1.5 rounded-full bg-zinc-600" />
@@ -110,7 +109,7 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                               <span className="h-1.5 w-1.5 rounded-full bg-zinc-600" />
                             </div>
                             <span className="h-1 w-1 rounded-full bg-zinc-500" />
-                            <span className="font-mono text-[7px] tracking-widest text-zinc-500 uppercase">
+                            <span className="font-mono text-[7px] tracking-widest text-zinc-400 uppercase">
                               DESKTOP
                             </span>
                           </div>
@@ -123,7 +122,6 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                             />
                           </div>
                         </div>
-                        {/* Laptop Base Lip */}
                         <div className="mx-auto h-1.5 w-[104%] -translate-x-[2%] rounded-b-md bg-gradient-to-b from-zinc-600 to-zinc-800 shadow-md">
                           <div className="mx-auto h-0.5 w-10 rounded-b-sm bg-zinc-900/80" />
                         </div>
@@ -133,7 +131,6 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                       {project.mobileImage && (
                         <div className="absolute right-3 bottom-2.5 z-20 w-[23%] min-w-[68px] max-w-[96px] transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.04] sm:right-4">
                           <div className="overflow-hidden rounded-[12px] border-[2px] border-zinc-600 bg-black p-[2px] shadow-[0_14px_30px_rgba(0,0,0,0.95)] ring-1 ring-white/10">
-                            {/* Phone Notch / Dynamic Island */}
                             <div className="mx-auto my-1 h-1 w-6 rounded-full bg-zinc-800" />
                             <div className="aspect-[9/18.5] overflow-hidden rounded-[8px] bg-[#080808]">
                               <img
@@ -148,8 +145,7 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                       )}
                     </div>
                   ) : (
-                    /* AppLens "In Development" Cyber Wireframe Placeholder */
-                    <div className="hud-grid-bg relative flex h-full w-full flex-col items-center justify-center bg-[#070707] p-6 text-center">
+                    <div className="hud-grid-bg relative flex h-full w-full flex-col items-center justify-center bg-[#09090b] p-6 text-center">
                       <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#B8FF00]/40 bg-[#B8FF00]/10 text-[#B8FF00]">
                         <Hammer className="h-5 w-5" />
                       </div>
@@ -167,12 +163,12 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
 
                   {/* Top badges */}
                   <div className="absolute top-2.5 left-3 right-3 z-30 flex items-center justify-between gap-2">
-                    <span className="border border-white/15 bg-black/85 px-2.5 py-0.5 font-mono text-[9px] tracking-[0.14em] text-zinc-300 backdrop-blur-sm sm:text-[10px]">
+                    <span className="border border-white/15 bg-black/85 px-2.5 py-0.5 font-mono text-[9px] tracking-[0.14em] text-zinc-200 backdrop-blur-sm sm:text-[10px]">
                       {project.index} // {project.category}
                     </span>
 
                     {project.image && (
-                      <span className="inline-flex items-center gap-1 border border-white/15 bg-black/85 px-2 py-0.5 font-mono text-[9px] tracking-[0.14em] text-zinc-300 opacity-0 transition-opacity group-hover:opacity-100">
+                      <span className="inline-flex items-center gap-1 border border-white/15 bg-black/85 px-2 py-0.5 font-mono text-[9px] tracking-[0.14em] text-zinc-200 opacity-0 transition-opacity group-hover:opacity-100">
                         <Eye className="h-3 w-3 text-[#B8FF00]" />
                         INSPECT
                       </span>
@@ -181,12 +177,12 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                 </div>
 
                 {/* Card Footer */}
-                <div className="flex items-end justify-between gap-3 border-t border-white/10 px-5 py-4">
+                <div className="flex items-end justify-between gap-3 border-t border-[var(--border-subtle)] px-5 py-4">
                   <div className="min-w-0">
-                    <h3 className="font-display text-2xl tracking-wide text-white uppercase">
+                    <h3 className="font-display text-2xl tracking-wide text-[var(--text-primary)] uppercase">
                       {project.title}
                     </h3>
-                    <p className="mt-0.5 truncate font-mono text-[11px] text-zinc-400">
+                    <p className="mt-0.5 truncate font-mono text-[11px] text-[var(--text-secondary)]">
                       {project.subtitle}
                     </p>
                   </div>
@@ -200,7 +196,7 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                         onClick={(e) => e.stopPropagation()}
                         aria-label={`${project.title} GitHub repository`}
                         title="View GitHub Repo"
-                        className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black text-zinc-300 transition-colors hover:border-[#B8FF00] hover:text-[#B8FF00]"
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)] transition-colors hover:border-[#B8FF00] hover:bg-[#B8FF00] hover:text-black"
                       >
                         <Code2 className="h-4 w-4" />
                       </a>
@@ -219,7 +215,7 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                         <ArrowUpRight className="h-4 w-4 stroke-[2.2]" />
                       </a>
                     ) : (
-                      <span className="border border-white/15 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-zinc-500 uppercase">
+                      <span className="border border-[var(--border-subtle)] px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
                         WIP
                       </span>
                     )}

@@ -6,32 +6,72 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --color-neon: #B8FF00;
   --color-neon-hover: #CCFF33;
-  --color-surface: #0A0A0A;
-  --color-surface-elevated: #121212;
-  --color-border-subtle: #1F1F1F;
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #000000;
+  --bg-surface: #080808;
+  --bg-surface-alt: #050505;
+  --bg-card: #0a0a0a;
+  --bg-card-inner: #0e0e0e;
+  --bg-nav: rgba(0, 0, 0, 0.85);
+  --bg-badge: rgba(0, 0, 0, 0.85);
+  --bg-pill: rgba(255, 255, 255, 0.04);
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --accent-text: #B8FF00;
+  --ghost-stroke: rgba(255, 255, 255, 0.09);
+  --grid-line: rgba(255, 255, 255, 0.035);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-page: #f4f4f0;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #eaeae4;
+  --bg-card: #ffffff;
+  --bg-card-inner: #f8f8f5;
+  --bg-nav: rgba(244, 244, 240, 0.9);
+  --bg-badge: rgba(255, 255, 255, 0.92);
+  --bg-pill: rgba(9, 9, 11, 0.04);
+  --text-primary: #09090b;
+  --text-secondary: #3f3f46;
+  --text-muted: #71717a;
+  --border-subtle: rgba(9, 9, 11, 0.12);
+  --border-strong: rgba(9, 9, 11, 0.25);
+  --accent-text: #4d7c0f;
+  --ghost-stroke: rgba(9, 9, 11, 0.08);
+  --grid-line: rgba(9, 9, 11, 0.05);
 }
 
 @layer base {
   html {
-    background-color: #000000;
-    color: #ffffff;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #000000;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
     overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   ::-webkit-scrollbar {
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #050505;
+    background: var(--bg-page);
   }
   ::-webkit-scrollbar-thumb {
-    background: #222222;
+    background: var(--border-strong);
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
@@ -46,12 +86,12 @@
 
 .text-outline-ghost {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.09);
+  -webkit-text-stroke: 1.5px var(--ghost-stroke);
 }
 
-.text-outline-neon {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(184, 255, 0, 0.25);
+/* Converts white letters in logo.png to dark ink on light mode while keeping lime green intact */
+:root[data-theme="light"] .logo-theme-adapt {
+  filter: invert(1) hue-rotate(180deg) saturate(1.25) brightness(0.88);
 }
 
 /* Shifts the yellow studio backdrop of profile.webp toward electric neon-lime while keeping grayscale skin clean */
@@ -61,8 +101,8 @@
 
 .hud-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
