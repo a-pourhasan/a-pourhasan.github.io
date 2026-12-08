@@ -1,0 +1,214 @@
+import { useEffect, useState } from 'react';
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Code2,
+  Monitor,
+  Smartphone,
+  X,
+} from 'lucide-react';
+import type { ProjectItem } from '../data/portfolio';
+
+interface ProjectModalProps {
+  project: ProjectItem | null;
+  onClose: () => void;
+  onPrev: () => void;
+  onNext: () => void;
+}
+
+type ViewMode = 'both' | 'desktop' | 'mobile';
+
+export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalProps) {
+  const [viewMode, setViewMode] = useState<ViewMode>('both');
+
+  useEffect(() => {
+    setViewMode('both');
+  }, [project?.id]);
+
+  useEffect(() => {
+    if (!project) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft') onPrev();
+      if (e.key === 'ArrowRight') onNext();
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [project, onClose, onPrev, onNext]);
+
+  if (!project || !project.image) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-3 backdrop-blur-md sm:p-5"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={project.title}
+    >
+      <div
+        className="relative w-full max-w-5xl border border-white/15 bg-[#080808]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Top bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
+          <div className="flex items-center gap-3">
+            <span className="bg-[#B8FF00] px-2 py-0.5 font-mono text-[10px] font-bold text-black">
+              {project.index}
+            </span>
+            <h3 className="font-display text-xl tracking-wide text-white uppercase sm:text-2xl">
+              {project.title}
+            </h3>
+            <span className="hidden font-mono text-[11px] text-zinc-500 md:inline">
+              // {project.category}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {/* Viewport Switcher */}
+            {project.mobileImage && (
+              <div className="flex items-center border border-white/15 bg-black p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('both')}
+                  className={`px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase transition-colors ${
+                    viewMode === 'both'
+                      ? 'bg-[#B8FF00] font-semibold text-black'
+                      : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  BOTH
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('desktop')}
+                  aria-label="Desktop view only"
+                  className={`inline-flex items-center gap-1 px-2 py-1 font-mono text-[10px] uppercase transition-colors ${
+                    viewMode === 'desktop'
+                      ? 'bg-[#B8FF00] font-semibold text-black'
+                      : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  <Monitor className="h-3 w-3" />
+                  <span className="hidden sm:inline">DESKTOP</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('mobile')}
+                  aria-label="Mobile view only"
+                  className={`inline-flex items-center gap-1 px-2 py-1 font-mono text-[10px] uppercase transition-colors ${
+                    viewMode === 'mobile'
+                      ? 'bg-[#B8FF00] font-semibold text-black'
+                      : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  <Smartphone className="h-3 w-3" />
+                  <span className="hidden sm:inline">MOBILE</span>
+                </button>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close project preview"
+              className="flex h-8 w-8 items-center justify-center border border-white/15 text-zinc-300 transition-colors hover:border-[#B8FF00] hover:text-[#B8FF00]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Responsive Preview Stage */}
+        <div className="hud-grid-bg max-h-[68vh] overflow-auto bg-[#0A0A0A] p-4 sm:p-6">
+          <div className="flex flex-col items-center justify-center gap-6 md:flex-row md:items-end">
+            {(viewMode === 'both' || viewMode === 'desktop') && (
+              <div className={viewMode === 'both' ? 'w-full md:w-[74%]' : 'w-full max-w-4xl'}>
+                <div className="overflow-hidden rounded-t-lg border border-white/20 bg-[#121212] shadow-2xl">
+                  <div className="flex items-center justify-between border-b border-white/10 bg-[#161616] px-3 py-1.5">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2 w-2 rounded-full bg-zinc-600" />
+                      <span className="h-2 w-2 rounded-full bg-zinc-600" />
+                      <span className="h-2 w-2 rounded-full bg-zinc-600" />
+                    </div>
+                    <span className="font-mono text-[10px] tracking-widest text-zinc-500">
+                      DESKTOP VIEWPORT
+                    </span>
+                  </div>
+                  <img
+                    src={project.image}
+                    alt={`${project.title} desktop screenshot`}
+                    className="w-full object-contain"
+                  />
+                </div>
+                <div className="mx-auto h-2 w-[102%] -translate-x-[1%] rounded-b-lg bg-gradient-to-b from-zinc-600 to-zinc-800" />
+              </div>
+            )}
+
+            {project.mobileImage && (viewMode === 'both' || viewMode === 'mobile') && (
+              <div className={viewMode === 'both' ? 'w-[210px] shrink-0 sm:w-[230px]' : 'w-[280px]'}>
+                <div className="overflow-hidden rounded-[22px] border-[3px] border-zinc-600 bg-black p-1 shadow-2xl">
+                  <div className="mx-auto my-1.5 h-1.5 w-12 rounded-full bg-zinc-800" />
+                  <img
+                    src={project.mobileImage}
+                    alt={`${project.title} mobile screenshot`}
+                    className="w-full rounded-[15px] object-contain"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Bottom controls & links */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-4 py-3.5 sm:px-5">
+          <p className="font-mono text-xs text-zinc-400">{project.subtitle}</p>
+
+          <div className="flex items-center gap-2.5">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-white/15 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.12em] text-zinc-200 uppercase transition-colors hover:border-[#B8FF00] hover:text-[#B8FF00]"
+              >
+                <Code2 className="h-3.5 w-3.5" />
+                <span>GITHUB</span>
+              </a>
+            )}
+
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#B8FF00] px-4 py-1.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-black uppercase transition-colors hover:bg-[#ccff33]"
+              >
+                <span>LIVE DEMO</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            )}
+
+            <button
+              type="button"
+              onClick={onPrev}
+              aria-label="Previous project"
+              className="flex h-8 w-8 items-center justify-center border border-white/15 text-white transition-colors hover:border-[#B8FF00] hover:text-[#B8FF00]"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={onNext}
+              aria-label="Next project"
+              className="flex h-8 w-8 items-center justify-center border border-white/15 text-white transition-colors hover:border-[#B8FF00] hover:text-[#B8FF00]"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
