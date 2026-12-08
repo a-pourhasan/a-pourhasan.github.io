@@ -27,20 +27,29 @@ export function ContactSection() {
     if (!name.trim() || !email.trim() || !message.trim()) return;
 
     setStatus('sending');
-    try {
-      const payload = { name, email, message, projectType, budget };
-      await saveContactMessage(payload);
-      // Deliver Telegram alert in background without failing the confirmed Firestore submission
-      notifyTelegramOrder(payload).catch((tgErr) => {
-        console.warn('Telegram notification skipped or failed:', tgErr);
-      });
+    const payload = { name, email, message, projectType, budget };
+    const [firestoreResult, telegramResult] = await Promise.allSettled([
+      saveContactMessage(payload),
+      notifyTelegramOrder(payload),
+    ]);
+
+    if (firestoreResult.status === 'rejected') {
+      console.warn('Firestore save failed:', firestoreResult.reason);
+    }
+    if (telegramResult.status === 'rejected') {
+      console.warn('Telegram notification failed:', telegramResult.reason);
+    }
+
+    if (
+      firestoreResult.status === 'fulfilled' ||
+      telegramResult.status === 'fulfilled'
+    ) {
       setStatus('success');
       setName('');
       setEmail('');
       setMessage('');
       setTimeout(() => setStatus('idle'), 4500);
-    } catch (err) {
-      console.error('Error saving contact message to Firestore:', err);
+    } else {
       setStatus('error');
     }
   }
