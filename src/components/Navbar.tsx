@@ -55,7 +55,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             href="#contact"
             className="hidden items-center gap-2 font-mono text-[11px] tracking-[0.15em] text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] lg:inline-flex"
           >
-            <span>AVAILABLE</span>
+            <span>ORDER PROJECT</span>
             <span className="h-2 w-2 rounded-full bg-[#B8FF00] shadow-[0_0_8px_#B8FF00]" />
           </a>
 

@@ -118,7 +118,7 @@ export function AboutBanner() {
                   href="#contact"
                   className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] px-5 py-2.5 font-mono text-xs tracking-[0.14em] text-[var(--text-primary)] uppercase transition-colors hover:border-[#B8FF00] hover:bg-[#B8FF00] hover:text-black"
                 >
-                  LET&apos;S TALK
+                  ORDER A PROJECT
                 </a>
               </div>
             </div>

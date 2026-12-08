@@ -2,10 +2,23 @@ import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
 import { PROFILE_INFO, SOCIAL_LINKS } from '../data/portfolio';
 import { saveContactMessage } from '../lib/firebase';
+import { notifyTelegramOrder } from '../lib/telegram';
+
+const PROJECT_TYPES = [
+  'WEB APP / REACT',
+  'ADMIN DASHBOARD',
+  'LANDING PAGE',
+  'E-COMMERCE',
+  'UI / OPTIMIZATION',
+];
+
+const BUDGET_TIERS = ['< $1K', '$1K – $3K', '$3K+', 'FLEXIBLE'];
 
 export function ContactSection() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [projectType, setProjectType] = useState(PROJECT_TYPES[0]);
+  const [budget, setBudget] = useState('FLEXIBLE');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
 
@@ -15,7 +28,12 @@ export function ContactSection() {
 
     setStatus('sending');
     try {
-      await saveContactMessage({ name, email, message });
+      const payload = { name, email, message, projectType, budget };
+      await saveContactMessage(payload);
+      // Deliver Telegram alert in background without failing the confirmed Firestore submission
+      notifyTelegramOrder(payload).catch((tgErr) => {
+        console.warn('Telegram notification skipped or failed:', tgErr);
+      });
       setStatus('success');
       setName('');
       setEmail('');
@@ -37,7 +55,7 @@ export function ContactSection() {
         <div className="mb-10 flex flex-col justify-between gap-6 border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:flex-row lg:items-center">
           <div>
             <h2 className="font-display text-3xl tracking-wide text-[var(--text-primary)] uppercase sm:text-4xl">
-              START A PROJECT WITH{' '}
+              ORDER YOUR NEXT PROJECT WITH{' '}
               <span className="inline-block bg-[#B8FF00] px-2 text-black">
                 AMIRHOSSEIN.
               </span>
@@ -45,12 +63,12 @@ export function ContactSection() {
           </div>
 
           <p className="max-w-sm font-mono text-[11px] leading-relaxed tracking-[0.12em] text-[var(--text-secondary)] uppercase">
-            OPEN FOR SENIOR FRONTEND ROLES, FREELANCE ARCHITECTURE &amp; HIGH-IMPACT REACT SYSTEMS.
+            AVAILABLE FOR CUSTOM WEB APPS, DASHBOARDS, LANDING PAGES &amp; SENIOR FRONTEND CONSULTING.
           </p>
 
           <a
             href={`mailto:${PROFILE_INFO.email}`}
-            className="inline-flex w-fit items-center gap-3 rounded-full bg-[#B8FF00] px-5 py-2.5 font-mono text-xs font-semibold tracking-[0.12em] text-black uppercase transition-colors hover:bg-[#ccff33]"
+            className="inline-flex w-fit shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-[#B8FF00] px-5 py-2.5 font-mono text-xs font-semibold tracking-[0.12em] text-black uppercase transition-colors hover:bg-[#ccff33]"
           >
             <span>DIRECT EMAIL</span>
             <ArrowUpRight className="h-4 w-4" />
@@ -159,13 +177,56 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Right Firestore Message Form */}
+          {/* Right Project Order Form */}
           <form
             onSubmit={handleSubmit}
             className="flex flex-col justify-between border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:col-span-7"
           >
             <div className="space-y-5">
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              {/* Order Header */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-4">
+                <div>
+                  <span className="font-mono text-[10px] tracking-[0.2em] text-[var(--accent-text)] uppercase">
+                    // COMMISSION &amp; FREELANCE
+                  </span>
+                  <h3 className="mt-1 font-display text-3xl text-[var(--text-primary)] uppercase">
+                    ORDER A PROJECT
+                  </h3>
+                </div>
+                <span className="inline-flex items-center gap-2 bg-[#B8FF00] px-3 py-1 font-mono text-[10px] font-bold tracking-[0.14em] text-black uppercase">
+                  <span className="h-1.5 w-1.5 rounded-full bg-black" />
+                  ACCEPTING ORDERS
+                </span>
+              </div>
+
+              {/* Project Scope Selector */}
+              <div>
+                <p className="mb-2 font-mono text-[11px] tracking-[0.16em] text-[var(--text-secondary)] uppercase">
+                  WHAT WOULD YOU LIKE TO BUILD?
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {PROJECT_TYPES.map((type) => {
+                    const active = projectType === type;
+                    return (
+                      <button
+                        key={type}
+                        type="button"
+                        onClick={() => setProjectType(type)}
+                        className={`border px-3 py-1.5 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors ${
+                          active
+                            ? 'border-[#B8FF00] bg-[#B8FF00] font-bold text-black'
+                            : 'border-[var(--border-subtle)] bg-[var(--bg-card-inner)] text-[var(--text-secondary)] hover:border-[#B8FF00]'
+                        }`}
+                      >
+                        {type}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Name & Email */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
@@ -203,20 +264,47 @@ export function ContactSection() {
                 </div>
               </div>
 
+              {/* Estimated Budget Selector */}
+              <div>
+                <p className="mb-2 font-mono text-[11px] tracking-[0.16em] text-[var(--text-secondary)] uppercase">
+                  ESTIMATED BUDGET
+                </p>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {BUDGET_TIERS.map((tier) => {
+                    const active = budget === tier;
+                    return (
+                      <button
+                        key={tier}
+                        type="button"
+                        onClick={() => setBudget(tier)}
+                        className={`border py-2 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors ${
+                          active
+                            ? 'border-[#B8FF00] bg-[#B8FF00] font-bold text-black'
+                            : 'border-[var(--border-subtle)] bg-[var(--bg-card-inner)] text-[var(--text-secondary)] hover:border-[#B8FF00]'
+                        }`}
+                      >
+                        {tier}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Project Brief */}
               <div>
                 <label
                   htmlFor="contact-message"
                   className="mb-2 block font-mono text-[11px] tracking-[0.16em] text-[var(--text-secondary)] uppercase"
                 >
-                  PROJECT BRIEF / MESSAGE
+                  PROJECT BRIEF / REQUIREMENTS
                 </label>
                 <textarea
                   id="contact-message"
-                  rows={5}
+                  rows={4}
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell me about your product, timeline, or role..."
+                  placeholder="Describe your website, dashboard, timeline, or goals..."
                   className="w-full resize-none border border-[var(--border-subtle)] bg-[var(--bg-card-inner)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none transition-colors focus:border-[#B8FF00]"
                 />
               </div>
@@ -228,14 +316,14 @@ export function ContactSection() {
                 disabled={status === 'sending'}
                 className="inline-flex items-center justify-center gap-3 rounded-full bg-[#B8FF00] px-7 py-3 font-mono text-xs font-semibold tracking-[0.16em] text-black uppercase transition-all hover:bg-[#ccff33] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <span>{status === 'sending' ? 'TRANSMITTING...' : 'SEND MESSAGE'}</span>
+                <span>{status === 'sending' ? 'SUBMITTING...' : 'SUBMIT PROJECT ORDER'}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
 
               {status === 'success' && (
                 <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[var(--accent-text)]">
                   <CheckCircle2 className="h-4 w-4" />
-                  <span>Message delivered successfully!</span>
+                  <span>Order inquiry sent! I&apos;ll reply shortly.</span>
                 </div>
               )}
 
