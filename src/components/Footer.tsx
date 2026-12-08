@@ -44,6 +44,11 @@ export function Footer() {
                   EXPERIENCE
                 </a>
               </li>
+              <li>
+                <a href="#games" className="hover:text-[var(--accent-text)]">
+                  LOGIC ARCADE
+                </a>
+              </li>
             </ul>
           </div>
 

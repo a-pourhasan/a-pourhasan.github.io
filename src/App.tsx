@@ -5,6 +5,7 @@ import { FeatureStrip } from './components/FeatureStrip';
 import { FeaturedProjects } from './components/FeaturedProjects';
 import { AboutBanner } from './components/AboutBanner';
 import { ExperienceSection } from './components/ExperienceSection';
+import { GamesSection } from './components/GamesSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
@@ -59,6 +60,7 @@ export function App() {
         <FeaturedProjects onSelectProject={setSelectedProject} />
         <AboutBanner />
         <ExperienceSection />
+        <GamesSection />
         <ContactSection />
       </main>
       <Footer />
