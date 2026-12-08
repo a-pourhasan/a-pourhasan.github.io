@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", Impact, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-neon: #B8FF00;
+  --color-neon-hover: #CCFF33;
+  --color-surface: #0A0A0A;
+  --color-surface-elevated: #121212;
+  --color-border-subtle: #1F1F1F;
+}
+
+@layer base {
+  html {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #000000;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #222222;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #B8FF00;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.015em;
+}
+
+.text-outline-ghost {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.09);
+}
+
+.text-outline-neon {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(184, 255, 0, 0.25);
+}
+
+/* Shifts the yellow studio backdrop of profile.webp toward electric neon-lime while keeping grayscale skin clean */
+.portrait-neon-grade {
+  filter: hue-rotate(30deg) saturate(1.35) contrast(1.08) brightness(0.95);
+}
+
+.hud-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.barcode-lines {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #000000 0px,
+    #000000 2px,
+    transparent 2px,
+    transparent 4px,
+    #000000 4px,
+    #000000 5px,
+    transparent 5px,
+    transparent 8px
+  );
+}
