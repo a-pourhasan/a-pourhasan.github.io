@@ -21,6 +21,7 @@ interface OrderPayload {
   projectType?: string;
   budget?: string;
   message?: string;
+  sourceUrl?: string;
 }
 
 const ALLOWED_ORIGINS = new Set([
@@ -90,6 +91,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const projectType = (body.projectType ?? 'General Inquiry').trim();
   const budget = (body.budget ?? 'Flexible').trim();
   const message = (body.message ?? '').trim();
+  const originHeader = req.headers?.origin;
+  const headerOrigin = Array.isArray(originHeader) ? originHeader[0] : originHeader;
+  const sourceUrl = (headerOrigin || body.sourceUrl || 'Unknown').trim();
 
   if (!name || !email || !message) {
     res.status(400).json({ error: 'Missing required fields: name, email, message' });
@@ -99,6 +103,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const text = [
     '<b>🚀 New Project Order — Portfolio</b>',
     '',
+    `<b>🌐 Source:</b> ${escapeHtml(sourceUrl)}`,
     `<b>👤 Name:</b> ${escapeHtml(name)}`,
     `<b>📧 Email:</b> ${escapeHtml(email)}`,
     `<b>🛠 Scope:</b> ${escapeHtml(projectType)}`,

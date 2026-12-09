@@ -20,6 +20,7 @@ export interface ContactMessagePayload {
   message: string;
   projectType?: string;
   budget?: string;
+  sourceUrl?: string;
 }
 
 export async function saveContactMessage(payload: ContactMessagePayload): Promise<void> {
@@ -29,6 +30,7 @@ export async function saveContactMessage(payload: ContactMessagePayload): Promis
     message: payload.message.trim(),
     projectType: payload.projectType || 'General Inquiry',
     budget: payload.budget || 'Flexible',
+    sourceUrl: payload.sourceUrl || '',
     createdAt: serverTimestamp(),
   });
 }

@@ -27,7 +27,9 @@ export function ContactSection() {
     if (!name.trim() || !email.trim() || !message.trim()) return;
 
     setStatus('sending');
-    const payload = { name, email, message, projectType, budget };
+    const sourceUrl =
+      typeof window !== 'undefined' ? window.location.origin : '';
+    const payload = { name, email, message, projectType, budget, sourceUrl };
     const [firestoreResult, telegramResult] = await Promise.allSettled([
       saveContactMessage(payload),
       notifyTelegramOrder(payload),

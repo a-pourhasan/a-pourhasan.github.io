@@ -21,6 +21,9 @@ function getTelegramEndpoint(): string {
 
 export async function notifyTelegramOrder(payload: ContactMessagePayload): Promise<void> {
   const endpoint = getTelegramEndpoint();
+  const sourceUrl =
+    payload.sourceUrl ||
+    (typeof window !== 'undefined' ? window.location.origin : '');
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -30,6 +33,7 @@ export async function notifyTelegramOrder(payload: ContactMessagePayload): Promi
       projectType: payload.projectType || 'General Inquiry',
       budget: payload.budget || 'Flexible',
       message: payload.message.trim(),
+      sourceUrl,
     }),
   });
 
