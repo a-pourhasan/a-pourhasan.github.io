@@ -32,12 +32,18 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
       if (element.contains(document.activeElement)) return;
       const effect = entrances[element.dataset.reveal as keyof typeof entrances];
       if (!effect) return;
-      const animation = element.animate([effect.from, effect.to], {
-        duration: effect.duration,
-        delay: Number(element.dataset.delay || 0),
-        easing: easeOut,
-        fill: 'backwards',
-      });
+      let animation: Animation;
+      try {
+        animation = element.animate([effect.from, effect.to], {
+          duration: effect.duration,
+          delay: Number(element.dataset.delay || 0),
+          easing: easeOut,
+          fill: 'backwards',
+        });
+      } catch {
+        // A browser can expose animate() while rejecting a specific keyframe.
+        return;
+      }
       active.set(element, animation);
       animation.onfinish = animation.oncancel = () => active.delete(element);
     }
@@ -50,12 +56,13 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
       }
     }, { rootMargin: '0px 0px 20px' });
 
-    for (const element of page.querySelectorAll<HTMLElement>('[data-reveal]')) {
-      if (!location.hash && element.closest('#home') && element.getBoundingClientRect().top < innerHeight) {
-        reveal(element);
-      } else {
-        observer.observe(element);
-      }
+    const elements = Array.from(page.querySelectorAll<HTMLElement>('[data-reveal]'));
+    const visibleHero = new Set(location.hash ? [] : elements.filter(element =>
+      element.closest('#home') && element.getBoundingClientRect().top < innerHeight
+    ));
+    for (const element of elements) {
+      if (visibleHero.has(element)) reveal(element);
+      else observer.observe(element);
     }
 
     const settleFocused = (event: FocusEvent) => {
