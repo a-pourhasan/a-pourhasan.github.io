@@ -1,4 +1,4 @@
-﻿import { useEffect, type RefObject } from 'react';
+import { useEffect, type RefObject } from 'react';
 
 /** Keep hit targets stationary while the contents respond to a precise pointer. */
 export function usePointerMotion(root: RefObject<HTMLDivElement | null>) {
@@ -14,8 +14,8 @@ export function usePointerMotion(root: RefObject<HTMLDivElement | null>) {
     const reset = () => {
       cancelAnimationFrame(frame);
       frame = 0;
-      target?.style.removeProperty('--pointer-x');
-      target?.style.removeProperty('--pointer-y');
+      target?.style.removeProperty('--pointer-travel');
+      target?.style.removeProperty('--pointer-countertravel');
       target = null;
     };
     const render = () => {
@@ -25,8 +25,10 @@ export function usePointerMotion(root: RefObject<HTMLDivElement | null>) {
       if (!box.width || !box.height) return;
       const offset = (position: number, start: number, size: number) =>
         Math.max(-1, Math.min(1, (position - start) * 2 / size - 1)) * 4;
-      target.style.setProperty('--pointer-x', offset(x, box.left, box.width) + 'px');
-      target.style.setProperty('--pointer-y', offset(y, box.top, box.height) + 'px');
+      const dx = offset(x, box.left, box.width);
+      const dy = offset(y, box.top, box.height);
+      target.style.setProperty('--pointer-travel', `${dx}px ${dy}px`);
+      target.style.setProperty('--pointer-countertravel', `${dx * -0.45}px ${dy * -0.45}px`);
     };
     const move = (event: PointerEvent) => {
       const next = event.pointerType === 'mouse' && !event.buttons && event.target instanceof Element
