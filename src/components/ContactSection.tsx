@@ -65,7 +65,7 @@ export function ContactSection() {
         {/* Top Highlight Bar */}
         <div className="mb-10 flex flex-col justify-between gap-6 border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:flex-row lg:items-center">
           <div>
-            <h2 className="font-display text-3xl tracking-wide text-[var(--text-primary)] uppercase sm:text-4xl">
+            <h2 data-reveal="rise" className="font-display text-3xl tracking-wide text-[var(--text-primary)] uppercase sm:text-4xl">
               ORDER YOUR NEXT PROJECT WITH{' '}
               <span className="inline-block bg-[#B8FF00] px-2 text-black">
                 AMIRHOSSEIN.
@@ -73,7 +73,7 @@ export function ContactSection() {
             </h2>
           </div>
 
-          <p className="max-w-sm font-mono text-[11px] leading-relaxed tracking-[0.12em] text-[var(--text-secondary)] uppercase">
+          <p data-reveal="rise" data-delay="65" className="max-w-sm font-mono text-[11px] leading-relaxed tracking-[0.12em] text-[var(--text-secondary)] uppercase">
             AVAILABLE FOR CUSTOM WEB APPS, DASHBOARDS, LANDING PAGES &amp; SENIOR FRONTEND CONSULTING.
           </p>
 

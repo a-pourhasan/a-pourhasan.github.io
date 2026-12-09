@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { usePortfolioMotion } from './motion/usePortfolioMotion';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { FeatureStrip } from './components/FeatureStrip';
@@ -26,6 +27,8 @@ function getInitialTheme(): ThemeMode {
 }
 
 export function App() {
+  const page = useRef<HTMLDivElement>(null);
+  usePortfolioMotion(page);
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
@@ -52,7 +55,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-300">
+    <div ref={page} className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-300">
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero />

@@ -22,6 +22,8 @@ export function FeatureStrip() {
         {FEATURE_STRIP.map((item, idx) => (
           <div
             key={item.title}
+            data-reveal="rise"
+            data-delay={idx * 35}
             className="relative flex items-center gap-4 px-5 py-6 sm:px-7"
           >
             {idx < 3 && (

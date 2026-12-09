@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight, Code2, Eye, Hammer } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/portfolio';
 
@@ -20,9 +19,9 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
               // SELECTED WORKS
             </span>
             <h2 className="mt-3 font-display text-5xl leading-[0.92] text-[var(--text-primary)] uppercase sm:text-6xl">
-              FEATURED
+              <span data-reveal="word">FEATURED</span>
               <br />
-              PROJECTS
+              <span data-reveal="word" data-delay="65">PROJECTS</span>
             </h2>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[var(--text-secondary)]">
               Responsive web platforms and dashboards built across desktop and
@@ -72,12 +71,10 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
             const isClickablePreview = Boolean(project.image);
 
             return (
-              <motion.article
+              <article
                 key={project.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                data-reveal="rise"
+                data-delay={(idx % 2) * 65}
                 onMouseEnter={() => setHighlightedId(project.id)}
                 onClick={() => {
                   if (isClickablePreview) onSelectProject(project);
@@ -221,7 +218,7 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                     )}
                   </div>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>

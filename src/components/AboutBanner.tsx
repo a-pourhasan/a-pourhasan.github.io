@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { ArrowUpRight, Code2, Cpu, Layers, Zap } from 'lucide-react';
 import { CORE_STACK_TILES, PROFILE_INFO } from '../data/portfolio';
 
@@ -8,11 +7,7 @@ export function AboutBanner() {
   return (
     <section id="about" className="border-b border-[var(--border-subtle)] bg-[var(--bg-page)] py-14 transition-colors duration-300 sm:py-20">
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
+        <div
           className="grid grid-cols-1 overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface)] lg:grid-cols-12"
         >
           {/* Left Vivid Neon Lime Panel */}
@@ -36,7 +31,7 @@ export function AboutBanner() {
             </div>
 
             <div className="my-6 flex items-center justify-center">
-              <div className="relative flex h-44 w-44 items-center justify-center rounded-full border-2 border-black/20 bg-black p-2 shadow-2xl sm:h-48 sm:w-48">
+              <div data-reveal="image" className="relative flex h-44 w-44 items-center justify-center rounded-full border-2 border-black/20 bg-black p-2 shadow-2xl sm:h-48 sm:w-48">
                 <img
                   src={PROFILE_INFO.profileImage}
                   alt={PROFILE_INFO.name}
@@ -87,15 +82,15 @@ export function AboutBanner() {
               </div>
 
               <h2 className="mt-4 font-display text-4xl leading-[0.92] text-[var(--text-primary)] uppercase sm:text-5xl lg:text-6xl">
-                BUILT FOR
+                <span data-reveal="word">BUILT</span>{' '}<span data-reveal="word" data-delay="40">FOR</span>
                 <br />
-                <span className="inline-block bg-[#B8FF00] px-2 text-black">
+                <span data-reveal="word" data-delay="85" className="inline-block bg-[#B8FF00] px-2 text-black">
                   HIGH-SCALE
                 </span>{' '}
-                SYSTEMS.
+                <span data-reveal="word" data-delay="125">SYSTEMS.</span>
               </h2>
 
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p data-reveal="rise" data-delay="90" className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
                 Senior Frontend Developer with 7+ years building enterprise banking
                 applications and BI dashboards. Grounded in AngularJS and Angular,
                 now focused on React.js, Next.js, TypeScript, Redux, and Zustand —
@@ -149,7 +144,7 @@ export function AboutBanner() {
               })}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { HERO_METRICS, PROFILE_INFO } from '../data/portfolio';
 
@@ -20,13 +19,10 @@ export function Hero() {
 
       <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-10">
         {/* Left Typography & CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
+        <div
           className="relative z-10 lg:col-span-6"
         >
-          <div className="mb-4 inline-flex items-center gap-2.5 border border-[var(--border-subtle)] bg-[var(--bg-pill)] px-3 py-1.5">
+          <div data-reveal="rise" className="mb-4 inline-flex items-center gap-2.5 border border-[var(--border-subtle)] bg-[var(--bg-pill)] px-3 py-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-[#B8FF00] ring-1 ring-black/20" />
             <span className="font-mono text-[10px] tracking-[0.2em] text-[var(--text-secondary)] uppercase sm:text-[11px]">
               SENIOR FRONTEND DEVELOPER • {PROFILE_INFO.location}
@@ -34,19 +30,19 @@ export function Hero() {
           </div>
 
           <h1 className="font-display text-[clamp(3.6rem,11vw,7.5rem)] leading-[0.88] tracking-tight text-[var(--text-primary)] uppercase">
-            FUTURE
+            <span data-reveal="word" data-delay="45">FUTURE</span>
             <br />
-            IS{' '}
-            <span className="inline-block bg-[#B8FF00] px-2.5 text-black">
+            <span data-reveal="word" data-delay="115">IS</span>{' '}
+            <span data-reveal="word" data-delay="165" className="inline-block bg-[#B8FF00] px-2.5 text-black">
               CODED.
             </span>
           </h1>
 
-          <p className="mt-5 max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
+          <p data-reveal="rise" data-delay="195" className="mt-5 max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
             {PROFILE_INFO.tagline}
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-4 sm:gap-5">
+          <div data-reveal="rise" data-delay="235" className="mt-7 flex flex-wrap items-center gap-4 sm:gap-5">
             <a
               href="#projects"
               className="group inline-flex items-center gap-3 rounded-full bg-[#B8FF00] px-6 py-3 font-mono text-xs font-semibold tracking-[0.14em] text-black uppercase transition-all hover:bg-[#ccff33] hover:shadow-[0_0_24px_rgba(184,255,0,0.4)]"
@@ -72,13 +68,11 @@ export function Hero() {
               <span className="h-2 w-2 rounded-full bg-[#B8FF00] ring-1 ring-black/20" />
             </a>
           </div>
-        </motion.div>
+        </div>
 
         {/* Right Portrait + Ghost Text + HUD Spec Box */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.65, delay: 0.1 }}
+        <div
+          data-reveal="image" data-delay="100"
           className="relative flex min-h-[380px] items-end justify-center sm:min-h-[460px] lg:col-span-6 lg:min-h-[520px]"
         >
           {/* Ghost watermark behind portrait */}
@@ -152,7 +146,7 @@ export function Hero() {
               <span className="font-mono text-[10px] text-[var(--text-muted)]">04</span>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
