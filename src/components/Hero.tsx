@@ -44,6 +44,7 @@ export function Hero() {
 
           <div data-reveal="rise" data-delay="235" className="mt-7 flex flex-wrap items-center gap-4 sm:gap-5">
             <a
+              data-pointer="magnet"
               href="#projects"
               className="group inline-flex items-center gap-3 rounded-full bg-[#B8FF00] px-6 py-3 font-mono text-xs font-semibold tracking-[0.14em] text-black uppercase transition-all hover:bg-[#ccff33] hover:shadow-[0_0_24px_rgba(184,255,0,0.4)]"
             >
@@ -52,6 +53,7 @@ export function Hero() {
             </a>
 
             <a
+              data-pointer="magnet"
               href="#contact"
               className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] px-5 py-3 font-mono text-xs font-semibold tracking-[0.14em] text-[var(--text-primary)] uppercase transition-colors hover:border-[#B8FF00] hover:bg-[#B8FF00] hover:text-black"
             >

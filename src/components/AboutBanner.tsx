@@ -100,6 +100,7 @@ export function AboutBanner() {
 
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <a
+                  data-pointer="magnet"
                   href={PROFILE_INFO.cvUrl}
                   target="_blank"
                   rel="noopener noreferrer"

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { usePointerMotion } from './motion/usePointerMotion';
 import { usePortfolioMotion } from './motion/usePortfolioMotion';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -29,6 +30,7 @@ function getInitialTheme(): ThemeMode {
 export function App() {
   const page = useRef<HTMLDivElement>(null);
   usePortfolioMotion(page);
+  usePointerMotion(page);
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 

@@ -97,7 +97,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {menuOpen && (
-        <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-5 md:hidden">
+        <div className="motion-panel border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-5 md:hidden">
           <nav className="flex flex-col gap-3" aria-label="Mobile Navigation">
             {NAV_ITEMS.map((item, idx) => (
               <a

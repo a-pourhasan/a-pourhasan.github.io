@@ -78,6 +78,7 @@ export function ContactSection() {
           </p>
 
           <a
+            data-pointer="magnet"
             href={`mailto:${PROFILE_INFO.email}`}
             className="inline-flex w-fit shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-[#B8FF00] px-5 py-2.5 font-mono text-xs font-semibold tracking-[0.12em] text-black uppercase transition-colors hover:bg-[#ccff33]"
           >

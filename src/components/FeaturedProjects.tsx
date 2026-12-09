@@ -88,7 +88,7 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                 }`}
               >
                 {/* Visual Stage (kept deep charcoal for sharp device frame contrast) */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#09090b]">
+                <div data-pointer={isClickablePreview ? 'preview' : undefined} className="relative aspect-[16/10] overflow-hidden bg-[#09090b]">
                   {project.image ? (
                     <div className="hud-grid-bg relative flex h-full w-full items-center justify-start px-3.5 pt-10 pb-3 sm:px-5">
                       <div
@@ -97,7 +97,7 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                       />
 
                       {/* Laptop Frame */}
-                      <div className="relative z-10 w-[83%] transition-transform duration-500 group-hover:scale-[1.015]">
+                      <div data-depth="back" className="relative z-10 w-[83%] transition-transform duration-500 group-hover:scale-[1.015]">
                         <div className="overflow-hidden rounded-t-md border border-white/20 bg-[#121212] shadow-[0_14px_30px_rgba(0,0,0,0.85)]">
                           <div className="flex items-center justify-between border-b border-white/10 bg-[#161616] px-2.5 py-1">
                             <div className="flex items-center gap-1">
@@ -126,7 +126,7 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
 
                       {/* Overlapping Mobile Phone Frame */}
                       {project.mobileImage && (
-                        <div className="absolute right-3 bottom-2.5 z-20 w-[23%] min-w-[68px] max-w-[96px] transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.04] sm:right-4">
+                        <div data-depth="front" className="absolute right-3 bottom-2.5 z-20 w-[23%] min-w-[68px] max-w-[96px] transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.04] sm:right-4">
                           <div className="overflow-hidden rounded-[12px] border-[2px] border-zinc-600 bg-black p-[2px] shadow-[0_14px_30px_rgba(0,0,0,0.95)] ring-1 ring-white/10">
                             <div className="mx-auto my-1 h-1 w-6 rounded-full bg-zinc-800" />
                             <div className="aspect-[9/18.5] overflow-hidden rounded-[8px] bg-[#080808]">
@@ -158,8 +158,16 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                     </div>
                   )}
 
+                  {isClickablePreview && (
+                    <button
+                      type="button"
+                      aria-label={'Inspect ' + project.title}
+                      className="project-inspect absolute inset-0 z-30 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#B8FF00]"
+                    />
+                  )}
+
                   {/* Top badges */}
-                  <div className="absolute top-2.5 left-3 right-3 z-30 flex items-center justify-between gap-2">
+                  <div className="pointer-events-none absolute top-2.5 left-3 right-3 z-30 flex items-center justify-between gap-2">
                     <span className="border border-white/15 bg-black/85 px-2.5 py-0.5 font-mono text-[9px] tracking-[0.14em] text-zinc-200 backdrop-blur-sm sm:text-[10px]">
                       {project.index} // {project.category}
                     </span>
