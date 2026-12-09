@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { HERO_METRICS, PROFILE_INFO } from '../data/portfolio';
+import { CodingBackdrop } from './CodingBackdrop';
 
 export function Hero() {
   const [activeMetric, setActiveMetric] = useState(0);
@@ -16,6 +17,8 @@ export function Hero() {
         className="pointer-events-none absolute top-0 right-[12%] h-[420px] w-[420px] rounded-full bg-[#B8FF00]/15 blur-[130px]"
         aria-hidden="true"
       />
+
+      <CodingBackdrop />
 
       <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-10">
         {/* Left Typography & CTAs */}
