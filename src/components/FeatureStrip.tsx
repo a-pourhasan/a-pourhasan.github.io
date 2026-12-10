@@ -1,3 +1,4 @@
+import { motionSettings } from '../motion/config';
 import { Cpu, Globe, ShieldCheck, Sparkles } from 'lucide-react';
 import { FEATURE_STRIP } from '../data/portfolio';
 
@@ -22,6 +23,8 @@ export function FeatureStrip() {
         {FEATURE_STRIP.map((item, idx) => (
           <div
             key={item.title}
+            data-reveal="rise"
+            data-delay={idx * motionSettings.stagger.strip}
             className="relative flex items-center gap-4 px-5 py-6 sm:px-7"
           >
             {idx < 3 && (
