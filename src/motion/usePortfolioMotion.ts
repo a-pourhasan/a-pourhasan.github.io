@@ -29,13 +29,17 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
     if (preference.matches) return;
 
     const active = new Map<Element, Animation>();
+    const destination = () => document.getElementById(location.hash.slice(1));
     function reveal(element: HTMLElement) {
-      if (element.contains(document.activeElement)) return;
+      if (element.contains(document.activeElement) || destination()?.contains(element)) return;
       const effect = entrances[element.dataset.reveal as keyof typeof entrances];
       if (!effect) return;
       let animation: Animation;
       try {
-        animation = element.animate([effect.from, effect.to], {
+        const from = element.dataset.reveal === 'rise' && !element.closest('#home')
+          ? { ...effect.from, opacity: 0.7 }
+          : effect.from;
+        animation = element.animate([from, effect.to], {
           duration: effect.duration,
           delay: Number(element.dataset.delay || 0),
           easing: motionSettings.easing,
@@ -55,7 +59,7 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
         observer.unobserve(entry.target);
         reveal(entry.target as HTMLElement);
       }
-    }, { rootMargin: '0px 0px 20px' });
+    }, { rootMargin: '80px 0px' });
 
     const elements = Array.from(page.querySelectorAll<HTMLElement>('[data-reveal]'));
     const visibleHero = new Set(location.hash ? [] : elements.filter(element =>
@@ -72,6 +76,13 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
         if (element.contains(event.target)) animation.cancel();
       }
     };
+    const settleDestination = () => {
+      const section = destination();
+      for (const [element, animation] of active) {
+        if (section?.contains(element)) animation.cancel();
+      }
+    };
+    window.addEventListener('hashchange', settleDestination);
     const stop = () => {
       observer.disconnect();
       for (const animation of active.values()) animation.cancel();
@@ -81,6 +92,7 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
     page.addEventListener('focusin', settleFocused);
     return () => {
       stop();
+      window.removeEventListener('hashchange', settleDestination);
       preference.removeEventListener('change', stop);
       page.removeEventListener('focusin', settleFocused);
     };

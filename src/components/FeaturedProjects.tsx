@@ -1,3 +1,4 @@
+import { motionSettings } from '../motion/config';
 import { useState } from 'react';
 import { ArrowUpRight, Code2, Eye, Hammer } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/portfolio';
@@ -73,8 +74,6 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
             return (
               <article
                 key={project.id}
-                data-reveal="rise"
-                data-delay={(idx % 2) * 65}
                 onMouseEnter={() => setHighlightedId(project.id)}
                 onClick={() => {
                   if (isClickablePreview) onSelectProject(project);
@@ -183,7 +182,7 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
 
                 {/* Card Footer */}
                 <div className="flex items-end justify-between gap-3 border-t border-[var(--border-subtle)] px-5 py-4">
-                  <div className="min-w-0">
+                  <div data-reveal="rise" data-delay={(idx % 2) * motionSettings.stagger.card} className="min-w-0">
                     <h3 className="font-display text-2xl tracking-wide text-[var(--text-primary)] uppercase">
                       {project.title}
                     </h3>
