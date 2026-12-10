@@ -1,3 +1,4 @@
+import { InventoryDemo } from './InventoryDemo';
 import { motionSettings } from '../motion/config';
 import { useState } from 'react';
 import { ArrowUpRight, Code2, Eye, Hammer } from 'lucide-react';
@@ -109,13 +110,14 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                               DESKTOP
                             </span>
                           </div>
-                          <div className="aspect-[16/9.5] overflow-hidden bg-black">
+                          <div className="relative aspect-[16/9.5] overflow-hidden bg-black">
                             <img
                               src={project.image}
                               alt={`${project.title} desktop view`}
                               loading="lazy"
                               className="h-full w-full object-cover object-top"
                             />
+                            {project.id === 'orbinex' && <InventoryDemo poster={project.image} />}
                           </div>
                         </div>
                         <div className="mx-auto h-1.5 w-[104%] -translate-x-[2%] rounded-b-md bg-gradient-to-b from-zinc-600 to-zinc-800 shadow-md">
