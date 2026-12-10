@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
+import { motionSettings } from '../motion/config';
 import './CodingBackdrop.css';
 
 const defaults = {
@@ -6,7 +7,7 @@ const defaults = {
   typingSpeed: 19, // Characters per second
   movementSpeed: 1, // Multiplier for the drift
   blur: 2.2, // Pixels on the distant layer
-  parallax: 10, // Maximum displacement in pixels
+  parallax: motionSettings.pointer.backdrop, // Maximum displacement in pixels
   density: 1, // Fraction of rows to render
 };
 
@@ -140,8 +141,8 @@ export function CodingBackdrop({ parallax = defaults.parallax, ...options }: Par
     '--coding-opacity': settings.opacity,
     '--coding-blur': `${settings.blur}px`,
     '--coding-drift': `${42 / Math.max(0.01, settings.movementSpeed)}s`,
-    '--coding-cycle': `${typingSeconds + 7}s`,
-    '--coding-clock-end': typingSeconds + 7,
+    '--coding-cycle': `${typingSeconds * 1.7 + 3}s`,
+    '--coding-clock-end': typingSeconds + 0.3,
   } as CSSProperties;
 
   return (

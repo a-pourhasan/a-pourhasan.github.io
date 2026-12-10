@@ -80,15 +80,20 @@
   }
 }
 
+:root[data-theme="light"] .coding-backdrop {
+  opacity: calc(var(--coding-opacity) * 0.8);
+}
+
 @keyframes coding-drift {
-  50% { transform: translate3d(-14px, -11px, 0); }
+  50% { transform: translate3d(-5px, -18px, 0); }
 }
 
 @keyframes coding-sequence {
   0% { --coding-clock: 0; opacity: 0; }
-  10% { opacity: 1; }
-  84% { opacity: 1; }
-  100% { --coding-clock: var(--coding-clock-end); opacity: 0; }
+  8%, 87% { opacity: 1; }
+  55%, 68% { --coding-clock: var(--coding-clock-end); }
+  95%, 100% { --coding-clock: 0; }
+  100% { opacity: 0; }
 }
 
 @keyframes coding-blink {

@@ -20,7 +20,7 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <CodingBackdrop />
+      {new URLSearchParams(window.location.search).get('backdrop') !== 'off' && <CodingBackdrop />}
 
       <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-10">
         {/* Left Typography & CTAs */}
