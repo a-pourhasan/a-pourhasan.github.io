@@ -174,7 +174,7 @@ export function FeaturedProjects({ onSelectProject }: FeaturedProjectsProps) {
                     </span>
 
                     {project.image && (
-                      <span className="inline-flex items-center gap-1 border border-white/15 bg-black/85 px-2 py-0.5 font-mono text-[9px] tracking-[0.14em] text-zinc-200 opacity-0 transition-opacity group-hover:opacity-100">
+                      <span className="inline-flex items-center gap-1 border border-white/15 bg-black/85 px-2 py-0.5 font-mono text-[9px] tracking-[0.14em] text-zinc-200 opacity-100 transition-opacity [@media(hover:hover)_and_(pointer:fine)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100">
                         <Eye className="h-3 w-3 text-[#B8FF00]" />
                         INSPECT
                       </span>

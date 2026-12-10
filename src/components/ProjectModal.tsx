@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -24,9 +24,9 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
   const open = Boolean(project);
   const [viewMode, setViewMode] = useState<ViewMode>('both');
 
-  useEffect(() => {
-    setViewMode('both');
-  }, [project?.id]);
+  useLayoutEffect(() => {
+    setViewMode(project?.mobileImage && matchMedia('(width < 640px)').matches ? 'mobile' : 'both');
+  }, [project?.id, project?.mobileImage]);
 
   useEffect(() => {
     if (!project) return;
@@ -76,7 +76,7 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
       aria-label={project.title}
     >
       <div
-        className="motion-panel relative w-full max-w-5xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xl"
+        className="motion-panel relative max-h-[94dvh] overflow-auto w-full max-w-5xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
@@ -99,6 +99,7 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
               <div className="flex items-center border border-[var(--border-subtle)] bg-[var(--bg-card-inner)] p-0.5">
                 <button
                   type="button"
+                  aria-pressed={viewMode === 'both'}
                   onClick={() => setViewMode('both')}
                   className={`px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase transition-colors ${
                     viewMode === 'both'
@@ -110,6 +111,7 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
                 </button>
                 <button
                   type="button"
+                  aria-pressed={viewMode === 'desktop'}
                   onClick={() => setViewMode('desktop')}
                   aria-label="Desktop view only"
                   className={`inline-flex items-center gap-1 px-2 py-1 font-mono text-[10px] uppercase transition-colors ${
@@ -123,6 +125,7 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
                 </button>
                 <button
                   type="button"
+                  aria-pressed={viewMode === 'mobile'}
                   onClick={() => setViewMode('mobile')}
                   aria-label="Mobile view only"
                   className={`inline-flex items-center gap-1 px-2 py-1 font-mono text-[10px] uppercase transition-colors ${
@@ -176,13 +179,15 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
             )}
 
             {project.mobileImage && (viewMode === 'both' || viewMode === 'mobile') && (
-              <div className={viewMode === 'both' ? 'w-[210px] shrink-0 sm:w-[230px]' : 'w-[280px]'}>
+              <div className={viewMode === 'both' ? 'w-[210px] shrink-0 sm:w-[230px]' : 'w-fit max-w-[min(280px,100%)]'}>
                 <div className="overflow-hidden rounded-[22px] border-[3px] border-zinc-600 bg-black p-1 shadow-2xl">
                   <div className="mx-auto my-1.5 h-1.5 w-12 rounded-full bg-zinc-800" />
                   <img
                     src={project.mobileImage}
                     alt={`${project.title} mobile screenshot`}
-                    className="w-full rounded-[15px] object-contain"
+                    className={viewMode === 'mobile'
+                      ? 'mx-auto max-h-[min(56dvh,540px)] max-w-full rounded-[15px] object-contain'
+                      : 'w-full rounded-[15px] object-contain'}
                   />
                 </div>
               </div>
