@@ -79,6 +79,7 @@ export function CodingBackdrop({ parallax = defaults.parallax, ...options }: Par
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const mouse = matchMedia('(hover: hover) and (pointer: fine)');
     let visible = false;
+    let scrollTimer: number | undefined;
     let frame = 0;
     let x = 0;
     let y = 0;
@@ -101,7 +102,7 @@ export function CodingBackdrop({ parallax = defaults.parallax, ...options }: Par
       });
     };
     const sync = () => {
-      const running = visible && !document.hidden && !reduced.matches;
+      const running = visible && scrollTimer === undefined && !document.hidden && !reduced.matches;
       layer.toggleAttribute('data-playing', running);
       if (visible && !reduced.matches) layer.setAttribute('data-initialized', '');
       if (running && mouse.matches && parallax) hero.addEventListener('pointermove', move, { passive: true });
@@ -110,6 +111,18 @@ export function CodingBackdrop({ parallax = defaults.parallax, ...options }: Par
         reset();
       }
     };
+    // Hold the current code frame during a scroll gesture so the page can paint first.
+    const onScroll = () => {
+      if (!visible || reduced.matches || document.hidden) return;
+      const wasIdle = scrollTimer === undefined;
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        scrollTimer = undefined;
+        sync();
+      }, 150);
+      if (wasIdle) sync();
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       sync();
@@ -121,6 +134,8 @@ export function CodingBackdrop({ parallax = defaults.parallax, ...options }: Par
     hero.addEventListener('pointerleave', reset);
     return () => {
       observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.clearTimeout(scrollTimer);
       reduced.removeEventListener('change', sync);
       mouse.removeEventListener('change', sync);
       document.removeEventListener('visibilitychange', sync);
