@@ -1,0 +1,153 @@
+@property --coding-clock {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.coding-backdrop {
+  position: absolute;
+  inset: 0;
+  contain: strict;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  opacity: var(--coding-opacity);
+  color: var(--text-secondary);
+}
+
+.coding-backdrop pre {
+  font: 500 clamp(11px, 1.03vw, 15px) / 1.7 var(--font-mono);
+  font-variant-ligatures: none;
+}
+
+.coding-backdrop__distant,
+.coding-backdrop__near {
+  position: absolute;
+  width: max-content;
+  translate: var(--coding-offset, none);
+  transition: translate 600ms ease-out;
+}
+
+.coding-backdrop__distant {
+  left: 41%;
+  top: 8%;
+  opacity: 0.43;
+  filter: blur(var(--coding-blur));
+  mask-image: radial-gradient(ellipse at 49% 48%, black 28%, transparent 77%);
+}
+
+.coding-backdrop__near {
+  left: 47%;
+  bottom: 5%;
+  mask-image: linear-gradient(90deg, transparent, black 13%, black 75%, transparent);
+}
+
+.coding-backdrop__sheet {
+  mask-image: linear-gradient(transparent, black 14%, black 80%, transparent);
+}
+
+.coding-backdrop__token {
+  color: var(--accent-text);
+}
+
+.coding-backdrop__row {
+  display: block;
+  min-height: 1.7em;
+}
+
+@media (width < 1024px) {
+  .coding-backdrop__distant {
+    left: 57%;
+    top: 35%;
+  }
+
+  .coding-backdrop__near {
+    left: 50%;
+    bottom: 3%;
+  }
+}
+
+@media (width < 640px) {
+  .coding-backdrop__distant {
+    left: 33%;
+    top: 38%;
+  }
+
+  .coding-backdrop__near {
+    left: 28%;
+    top: 31%;
+    bottom: auto;
+    opacity: 0.64;
+  }
+}
+
+:root[data-theme="light"] .coding-backdrop {
+  opacity: calc(var(--coding-opacity) * 0.8);
+}
+
+@keyframes coding-drift {
+  50% { transform: translate3d(-5px, -18px, 0); }
+}
+
+@keyframes coding-sequence {
+  0%, 95%, 100% { --coding-clock: 0; }
+  55%, 68% { --coding-clock: var(--coding-clock-end); }
+}
+
+@keyframes coding-fade {
+  0%, 100% { opacity: 0; }
+  8%, 87% { opacity: 1; }
+}
+
+@keyframes coding-blink {
+  50% { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (width: calc(round(down, 2.5, 1) * 1ch)) {
+    .coding-backdrop[data-initialized] .coding-backdrop__sheet {
+      animation: coding-sequence var(--coding-cycle) steps(var(--coding-ticks)) infinite,
+        coding-fade var(--coding-cycle) linear infinite;
+    }
+
+    .coding-backdrop[data-initialized] .coding-backdrop__typing {
+      --row-time: calc((var(--coding-clock) - var(--row-delay)) / var(--row-duration));
+      --typed: clamp(0, round(down, calc(var(--row-time) * var(--row-steps)), 1), var(--row-steps));
+      position: relative;
+      display: inline-block;
+      /* The full line keeps its width while the mask follows the typing head. */
+      clip-path: inset(-0.2em calc((var(--row-steps) - var(--typed)) * 1ch - 2px) -0.2em 0);
+    }
+
+    .coding-backdrop[data-initialized] .coding-backdrop__typing::after {
+      position: absolute;
+      inset: 0.18em auto 0.18em calc(var(--typed) * 1ch);
+      width: 1px;
+      background: var(--accent-text);
+      opacity: clamp(0, min(calc(var(--row-time) * 30), calc((1.04 - var(--row-time)) * 30)), 0.8);
+      animation: coding-blink 1s steps(1) infinite;
+      content: '';
+    }
+  }
+
+  .coding-backdrop[data-initialized] .coding-backdrop__distant {
+    animation: coding-drift var(--coding-drift) ease-in-out infinite;
+  }
+
+  .coding-backdrop[data-initialized] .coding-backdrop__near {
+    animation: coding-drift var(--coding-drift) ease-in-out infinite reverse;
+  }
+
+  .coding-backdrop:not([data-playing]) *,
+  .coding-backdrop:not([data-playing]) *::after {
+    animation-play-state: paused !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .coding-backdrop__near,
+  .coding-backdrop__distant {
+    translate: none;
+    transition: none;
+  }
+}

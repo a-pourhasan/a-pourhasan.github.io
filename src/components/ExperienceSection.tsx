@@ -24,7 +24,7 @@ export function ExperienceSection() {
             <span className="font-mono text-[11px] tracking-[0.2em] text-[var(--accent-text)] uppercase">
               // TECHNICAL DOSSIER
             </span>
-            <h2 className="mt-2 font-display text-4xl leading-none text-[var(--text-primary)] uppercase sm:text-5xl">
+            <h2 data-reveal="rise" className="mt-2 font-display text-4xl leading-none text-[var(--text-primary)] uppercase sm:text-5xl">
               EXPERIENCE &amp; ARSENAL
             </h2>
           </div>
@@ -60,7 +60,7 @@ export function ExperienceSection() {
 
         {/* Tab 1: Experience */}
         {activeTab === 'experience' && (
-          <div className="grid grid-cols-1 divide-y divide-[var(--border-subtle)] border-x border-b border-[var(--border-subtle)] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+          <div key="experience" className="motion-panel grid grid-cols-1 divide-y divide-[var(--border-subtle)] border-x border-b border-[var(--border-subtle)] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
             {EXPERIENCES.map((exp, idx) => (
               <div
                 key={`${exp.company}-${exp.period}`}
@@ -102,7 +102,7 @@ export function ExperienceSection() {
 
         {/* Tab 2: Skills Matrix */}
         {activeTab === 'skills' && (
-          <div className="grid grid-cols-1 divide-y divide-[var(--border-subtle)] border-x border-b border-[var(--border-subtle)] sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
+          <div key="skills" className="motion-panel grid grid-cols-1 divide-y divide-[var(--border-subtle)] border-x border-b border-[var(--border-subtle)] sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
             {SKILL_GROUPS.map((group) => (
               <div key={group.code} className="bg-[var(--bg-surface)] p-6 sm:p-7">
                 <div className="flex items-center justify-between">
@@ -131,7 +131,7 @@ export function ExperienceSection() {
 
         {/* Tab 3: Certifications & Education */}
         {activeTab === 'credentials' && (
-          <div className="grid grid-cols-1 gap-6 pt-8 lg:grid-cols-12">
+          <div key="credentials" className="motion-panel grid grid-cols-1 gap-6 pt-8 lg:grid-cols-12">
             {/* Education */}
             <div className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:col-span-5">
               <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-[var(--accent-text)] uppercase">

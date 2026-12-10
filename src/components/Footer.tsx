@@ -6,7 +6,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-10 border-b border-[var(--border-subtle)] pb-12 sm:grid-cols-2 lg:grid-cols-12">
           {/* Logo Column */}
-          <div className="lg:col-span-3">
+          <div data-reveal="rise" className="lg:col-span-3">
             <img
               src={PROFILE_INFO.logoImage}
               alt={PROFILE_INFO.name}
@@ -19,7 +19,7 @@ export function Footer() {
           </div>
 
           {/* Column 1: Navigation */}
-          <div className="lg:col-span-2">
+          <div data-reveal="rise" data-delay="20" className="lg:col-span-2">
             <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--text-muted)] uppercase">
               NAVIGATION
             </p>
@@ -53,7 +53,7 @@ export function Footer() {
           </div>
 
           {/* Column 2: Projects */}
-          <div className="lg:col-span-2">
+          <div data-reveal="rise" data-delay="40" className="lg:col-span-2">
             <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--text-muted)] uppercase">
               SELECTED WORK
             </p>
@@ -69,7 +69,7 @@ export function Footer() {
           </div>
 
           {/* Column 3: Connect */}
-          <div className="lg:col-span-2">
+          <div data-reveal="rise" data-delay="60" className="lg:col-span-2">
             <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--text-muted)] uppercase">
               CONNECT
             </p>

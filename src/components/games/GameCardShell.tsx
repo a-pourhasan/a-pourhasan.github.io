@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Brain, RotateCcw, Sparkles, Timer, Trophy } from 'lucide-react';
 import { calculateGameIQ, formatGameTime } from '../../utils/puzzles';
 
@@ -34,6 +34,7 @@ export function GameCardShell({
   children,
   footer,
 }: GameCardShellProps) {
+  const reducedMotion = useReducedMotion();
   const { iq, rank } = calculateGameIQ(elapsedMs, parSeconds, mistakes);
 
   return (
@@ -95,9 +96,9 @@ export function GameCardShell({
           <AnimatePresence>
             {solved && (
               <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
+                initial={reducedMotion ? false : { opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
+                exit={{ opacity: reducedMotion ? 1 : 0 }}
                 className="absolute inset-4 z-30 flex flex-col items-center justify-center border border-[#B8FF00]/50 bg-black/92 p-5 text-center backdrop-blur-sm"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#B8FF00] text-black shadow-[0_0_24px_rgba(184,255,0,0.5)]">

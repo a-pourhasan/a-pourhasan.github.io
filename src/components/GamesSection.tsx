@@ -15,12 +15,12 @@ export function GamesSection() {
             <span className="font-mono text-[11px] tracking-[0.2em] text-[var(--accent-text)] uppercase">
               // INTERACTIVE PLAYGROUND
             </span>
-            <h2 className="mt-2 font-display text-4xl leading-none text-[var(--text-primary)] uppercase sm:text-5xl">
+            <h2 data-reveal="rise" className="mt-2 font-display text-4xl leading-none text-[var(--text-primary)] uppercase sm:text-5xl">
               LOGIC ARCADE
             </h2>
           </div>
 
-          <p className="max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
+          <p data-reveal="rise" data-delay="60" className="max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
             Take a quick break with three procedural puzzles —{' '}
             <span className="font-semibold text-[var(--text-primary)]">Zip</span>,{' '}
             <span className="font-semibold text-[var(--text-primary)]">Tango</span>, and{' '}
