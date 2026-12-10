@@ -1,6 +1,8 @@
 import { useEffect, type RefObject } from 'react';
 
-/** Keep hit targets stationary while the contents respond to a precise pointer. */
+import { motionSettings } from './config';
+
+/** Batch pointer reads and limit travel to a few pixels. */
 export function usePointerMotion(root: RefObject<HTMLDivElement | null>) {
   useEffect(() => {
     const page = root.current;
@@ -23,12 +25,14 @@ export function usePointerMotion(root: RefObject<HTMLDivElement | null>) {
       if (!target) return;
       const box = target.getBoundingClientRect();
       if (!box.width || !box.height) return;
+      const strength = target.dataset.pointer === 'magnet'
+        ? motionSettings.pointer.label : motionSettings.pointer.media;
       const offset = (position: number, start: number, size: number) =>
-        Math.max(-1, Math.min(1, (position - start) * 2 / size - 1)) * 4;
+        Math.max(-1, Math.min(1, (position - start) * 2 / size - 1)) * strength;
       const dx = offset(x, box.left, box.width);
       const dy = offset(y, box.top, box.height);
       target.style.setProperty('--pointer-travel', `${dx}px ${dy}px`);
-      target.style.setProperty('--pointer-countertravel', `${dx * -0.45}px ${dy * -0.45}px`);
+      target.style.setProperty('--pointer-countertravel', `${dx * motionSettings.pointer.counterweight}px ${dy * motionSettings.pointer.counterweight}px`);
     };
     const move = (event: PointerEvent) => {
       const next = event.pointerType === 'mouse' && !event.buttons && event.target instanceof Element
