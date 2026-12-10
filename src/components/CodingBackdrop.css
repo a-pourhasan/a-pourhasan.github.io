@@ -7,6 +7,7 @@
 .coding-backdrop {
   position: absolute;
   inset: 0;
+  contain: strict;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
@@ -89,11 +90,13 @@
 }
 
 @keyframes coding-sequence {
-  0% { --coding-clock: 0; opacity: 0; }
-  8%, 87% { opacity: 1; }
+  0%, 95%, 100% { --coding-clock: 0; }
   55%, 68% { --coding-clock: var(--coding-clock-end); }
-  95%, 100% { --coding-clock: 0; }
-  100% { opacity: 0; }
+}
+
+@keyframes coding-fade {
+  0%, 100% { opacity: 0; }
+  8%, 87% { opacity: 1; }
 }
 
 @keyframes coding-blink {
@@ -103,7 +106,8 @@
 @media (prefers-reduced-motion: no-preference) {
   @supports (width: calc(round(down, 2.5, 1) * 1ch)) {
     .coding-backdrop[data-initialized] .coding-backdrop__sheet {
-      animation: coding-sequence var(--coding-cycle) linear infinite;
+      animation: coding-sequence var(--coding-cycle) steps(var(--coding-ticks)) infinite,
+        coding-fade var(--coding-cycle) linear infinite;
     }
 
     .coding-backdrop[data-initialized] .coding-backdrop__typing {

@@ -143,6 +143,7 @@ export function CodingBackdrop({ parallax = defaults.parallax, ...options }: Par
     '--coding-drift': `${42 / Math.max(0.01, settings.movementSpeed)}s`,
     '--coding-cycle': `${typingSeconds * 1.7 + 3}s`,
     '--coding-clock-end': typingSeconds + 0.3,
+    '--coding-ticks': Math.max(1, Math.ceil((typingSeconds + 0.3) * settings.typingSpeed)),
   } as CSSProperties;
 
   return (
