@@ -1,3 +1,4 @@
+import { motionSettings } from '../motion/config';
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { HERO_METRICS, PROFILE_INFO } from '../data/portfolio';
@@ -5,6 +6,7 @@ import { CodingBackdrop } from './CodingBackdrop';
 
 export function Hero() {
   const [activeMetric, setActiveMetric] = useState(0);
+  const timing = motionSettings.hero;
   const currentMetric = HERO_METRICS[activeMetric];
 
   return (
@@ -33,19 +35,19 @@ export function Hero() {
           </div>
 
           <h1 className="font-display text-[clamp(3.6rem,11vw,7.5rem)] leading-[0.88] tracking-tight text-[var(--text-primary)] uppercase">
-            <span data-reveal="word" data-delay="45">FUTURE</span>
+            <span data-reveal="word" data-delay={timing.firstWord}>FUTURE</span>
             <br />
-            <span data-reveal="word" data-delay="115">IS</span>{' '}
-            <span data-reveal="word" data-delay="165" className="inline-block bg-[#B8FF00] px-2.5 text-black">
+            <span data-reveal="word" data-delay={timing.firstWord + timing.wordStagger}>IS</span>{' '}
+            <span data-reveal="word" data-delay={timing.firstWord + 2 * timing.wordStagger} className="inline-block bg-[#B8FF00] px-2.5 text-black">
               CODED.
             </span>
           </h1>
 
-          <p data-reveal="rise" data-delay="195" className="mt-5 max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
+          <p data-reveal="rise" data-delay={timing.summary} className="mt-5 max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
             {PROFILE_INFO.tagline}
           </p>
 
-          <div data-reveal="rise" data-delay="235" className="mt-7 flex flex-wrap items-center gap-4 sm:gap-5">
+          <div data-reveal="rise" data-delay={timing.actions} className="mt-7 flex flex-wrap items-center gap-4 sm:gap-5">
             <a
               data-pointer="magnet"
               href="#projects"
@@ -77,7 +79,7 @@ export function Hero() {
 
         {/* Right Portrait + Ghost Text + HUD Spec Box */}
         <div
-          data-reveal="image" data-delay="100"
+          data-reveal="image" data-delay={timing.portrait}
           className="relative flex min-h-[380px] items-end justify-center sm:min-h-[460px] lg:col-span-6 lg:min-h-[520px]"
         >
           {/* Ghost watermark behind portrait */}

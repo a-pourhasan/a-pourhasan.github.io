@@ -1,19 +1,20 @@
 import { useLayoutEffect, type RefObject } from 'react';
 
-const easeOut = 'cubic-bezier(0.22, 1, 0.36, 1)';
+import { motionSettings } from './config';
+
 const entrances = {
   word: {
-    duration: 680,
-    from: { transform: 'translateY(85%)', clipPath: 'inset(-25% -8% 84% -8%)' },
+    duration: motionSettings.duration.word,
+    from: { transform: `translateY(${motionSettings.distance.wordPercent}%)`, clipPath: 'inset(-25% -8% 84% -8%)' },
     to: { transform: 'none', clipPath: 'inset(-25% -8% -25% -8%)' },
   },
   rise: {
-    duration: 480,
-    from: { transform: 'translateY(12px)', opacity: 0 },
+    duration: motionSettings.duration.rise,
+    from: { transform: `translateY(${motionSettings.distance.rise}px)`, opacity: 0 },
     to: { transform: 'none', opacity: 1 },
   },
   image: {
-    duration: 760,
+    duration: motionSettings.duration.image,
     from: { clipPath: 'inset(8% 0 0)', opacity: 0.25 },
     to: { clipPath: 'inset(0)', opacity: 1 },
   },
@@ -37,7 +38,7 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
         animation = element.animate([effect.from, effect.to], {
           duration: effect.duration,
           delay: Number(element.dataset.delay || 0),
-          easing: easeOut,
+          easing: motionSettings.easing,
           fill: 'backwards',
         });
       } catch {
